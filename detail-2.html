@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Berita - Universitas Handayani Makassar</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <style>
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--surface-container-lowest);
+            padding: 2rem;
+            border: 1px solid var(--outline-variant);
+            border-radius: 4px;
+            box-shadow: 0px 4px 20px rgba(0, 51, 102, 0.05);
+        }
+        @media (min-width: 768px) {
+            .article-container {
+                padding: 4rem;
+            }
+        }
+        .article-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .article-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            color: var(--outline);
+            margin-bottom: 1.5rem;
+        }
+        .article-image {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 2.5rem;
+        }
+        .article-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.125rem;
+            color: var(--on-surface-variant);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-button);
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--outline-variant);
+            width: 100%;
+        }
+        .back-link:hover {
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body class="bg-surface">
+
+    <!-- TopNavBar -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="flex items-center gap-4">
+                <a class="logo-text text-primary flex items-center gap-4" href="index.html" style="text-decoration: none;">
+                    <img src="assets/uhm.png" alt="Logo UHM" style="height: 48px; width: auto;">
+                    <span>Universitas Handayani Makassar</span>
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link" href="about.html">Tentang</a>
+                <a class="nav-link" href="programs.html">Program Studi</a>
+                <a class="nav-link active" href="news.html">Berita & Acara</a>
+                <a class="nav-link" href="gallery.html">Galeri</a>
+                <a class="nav-link" href="contact.html">Kontak</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="admission.html" class="btn btn-secondary btn-sm hidden.md">Pendaftaran</a>
+                <button class="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Panel -->
+        <nav class="mobile-nav-panel">
+            <a class="nav-link" href="index.html">Beranda</a>
+            <a class="nav-link" href="about.html">Tentang</a>
+            <a class="nav-link" href="programs.html">Program Studi</a>
+            <a class="nav-link active" href="news.html">Berita & Acara</a>
+            <a class="nav-link" href="gallery.html">Galeri</a>
+            <a class="nav-link" href="contact.html">Kontak</a>
+            <a class="nav-link text-secondary" href="admission.html">Pendaftaran</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="section-padding">
+            <div class="container">
+                <article class="article-container">
+                    <div class="article-header">
+                        <div class="article-meta">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1.125rem;">calendar_today</span> 22 Mei 2026</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1.125rem;">folder</span> Berita</span>
+                        </div>
+                        <h1 class="text-display-lg text-primary mb-4" style="font-size: 2.5rem;">Guna Perluas Jejaring Internasional, Universitas Handayani Makassar Jalin Kerja Sama dengan Atdikbud KBRI Timor Leste</h1>
+                    </div>
+                    
+                    <img class="article-image" src="https://handayani.ac.id/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-22-at-15.52.13-1.jpeg" alt="Kerja Sama KBRI">
+
+                    <div class="article-content text-body-md">
+                        <p>
+                            <strong>MAKASSAR, 22 Mei 2026</strong> – Universitas Handayani Makassar (UHM) terus berkomitmen meningkatkan mutu institusi menuju kancah internasional. Langkah strategis ini diwujudkan melalui penandatanganan Nota Kesepahaman antara Atase Pendidikan dan Kebudayaan (Atdikbud) KBRI Timor Leste dengan Universitas Handayani Makassar yang berlangsung secara khidmat pada Jumat, 22 Mei 2026.
+                        </p>
+                        <p>
+                            Kegiatan penting yang dimulai pada pukul 09.00 WITA ini dihadiri langsung oleh jajaran pimpinan universitas, termasuk Rektor Universitas Handayani Makassar, Prof. Dr. Muhammad Yaumi, M.Hum., M.A., serta perwakilan delegasi dari Atase Pendidikan dan Kebudayaan KBRI Timor Leste, Prof. Dr. Teofilo Caldas, M.Si. Pertemuan tatap muka ini menjadi momentum penting dalam mempererat hubungan bilateral di bidang akademis.
+                        </p>
+                        <p>
+                            Nota Kesepahaman yang disepakati oleh kedua belah pihak ini mencakup ruang lingkup yang luas dan berdampak nyata bagi penguatan Tri Dharma Perguruan Tinggi. Adapun poin-poin utama kerja sama ini meliputi kolaborasi dalam bidang pendidikan, pelaksanaan penelitian bersama, program pengabdian kepada masyarakat, hingga pemanfaatan berbagai sumber daya yang dimiliki oleh kedua belah pihak guna kemajuan bersama.
+                        </p>
+                        <p>
+                            Dalam kesempatan tersebut, pihak rektorat Universitas Handayani Makassar menyampaikan bahwa kolaborasi ini merupakan peluang besar bagi civitas akademika untuk saling bertukar ilmu, melakukan riset kolaboratif berskala internasional, serta membuka jalan bagi mahasiswa maupun dosen untuk memiliki wawasan global.
+                        </p>
+                        <p>
+                            Acara penandatanganan ini berjalan lancar dan diakhiri dengan sesi foto bersama serta diskusi hangat mengenai rencana implementasi teknis dari poin-poin kesepahaman yang telah ditandatangani.
+                        </p>
+</div>
+
+                    <a href="news.html" class="back-link">
+                        <span class="material-symbols-outlined">arrow_back</span> Kembali ke Berita & Acara
+                    </a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer section-padding" style="padding-bottom: 2rem;">
+        <div class="container grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+            <!-- Brand -->
+            <div class="md:col-span-1">
+                <h3 class="text-headline-sm text-secondary-fixed mb-4" style="font-size: 1.25rem;">Universitas Handayani Makassar</h3>
+                <p class="text-body-md text-surface-variant opacity-80 mb-6">
+                    Memberdayakan Pemimpin Masa Depan melalui akademik yang ketat dan penelitian inovatif.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">language</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">mail</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">share</span></a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="md:col-span-2 grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="footer-title">Akademik</h4>
+                    <ul class="footer-links">
+                        <li><a href="programs.html">Program Studi</a></li>
+                        <li><a href="admission.html">Pendaftaran</a></li>
+                        <li><a href="#">Kalender Akademik</a></li>
+                        <li><a href="#">Fakultas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="news.html">Berita & Acara</a></li>
+                        <li><a href="gallery.html">Galeri</a></li>
+                        <li><a href="#">Jaringan Alumni</a></li>
+                        <li><a href="#">Pusat Karir</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="md:col-span-1">
+                <h4 class="footer-title">Hubungi Kami</h4>
+                <address class="text-body-md text-surface-variant opacity-80" style="font-style: normal; line-height: 1.8;">
+                    Jl. Adyaksa Baru No.1,<br>
+                    Makassar, Sulawesi Selatan,<br>
+                    Indonesia 90231<br><br>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
+                        <a href="tel:+62411123456" style="display: block; margin-bottom: 0.5rem;">Telepon: +62 411 123 456</a>
+                        <a href="mailto:info@handayani.ac.id" style="display: block;">Email: info@handayani.ac.id</a>
+                    </div>
+                </address>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem;">
+            <div class="text-center text-body-md text-surface-variant opacity-60" style="font-size: 0.875rem;">
+                © 2026 Universitas Handayani Makassar. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

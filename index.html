@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitas Handayani Makassar</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <style>
+        .hero-section {
+            position: relative;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            overflow: hidden;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.5;
+        }
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--primary), transparent);
+            opacity: 0.9;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            padding-top: 6rem;
+            padding-bottom: 6rem;
+        }
+        .hero-image-bg {
+            position: absolute;
+            right: 4rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40%;
+            max-width: 550px;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            opacity: 0.95;
+            z-index: 5;
+            display: none;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+        @media (min-width: 768px) {
+            .hero-image-bg { display: block; }
+        }
+        
+        .card {
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .card:hover {
+            box-shadow: 0px 4px 20px rgba(0,51,102,0.08);
+        }
+        .card-top-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background-color: var(--secondary);
+            z-index: 10;
+        }
+        .card-img-wrapper {
+            height: 192px;
+            overflow: hidden;
+            position: relative;
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TopNavBar -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="flex items-center gap-4">
+                <a class="logo-text text-primary flex items-center gap-4" href="index.html" style="text-decoration: none;">
+                    <img src="assets/uhm.png" alt="Logo UHM" style="height: 48px; width: auto;">
+                    <span>Universitas Handayani Makassar</span>
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <a class="nav-link active" href="index.html">Beranda</a>
+                <a class="nav-link" href="about.html">Tentang</a>
+                <a class="nav-link" href="programs.html">Program Studi</a>
+                <a class="nav-link" href="news.html">Berita & Acara</a>
+                <a class="nav-link" href="gallery.html">Galeri</a>
+                <a class="nav-link" href="contact.html">Kontak</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="admission.html" class="btn btn-secondary btn-sm hidden.md">Pendaftaran</a>
+                <button class="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Panel -->
+        <nav class="mobile-nav-panel">
+            <a class="nav-link active" href="index.html">Beranda</a>
+            <a class="nav-link" href="about.html">Tentang</a>
+            <a class="nav-link" href="programs.html">Program Studi</a>
+            <a class="nav-link" href="news.html">Berita & Acara</a>
+            <a class="nav-link" href="gallery.html">Galeri</a>
+            <a class="nav-link" href="contact.html">Kontak</a>
+            <a class="nav-link text-secondary" href="admission.html">Pendaftaran</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-gradient"></div>
+            
+            <div class="container hero-content">
+                <div style="max-width: 42rem;">
+                    <h1 class="text-display-lg mb-6" style="color: var(--secondary-container);">
+                        Selamat Datang di Universitas Handayani Makassar
+                    </h1>
+                    <p class="text-body-lg mb-10 opacity-90">
+                        Bergabunglah dengan komunitas yang berdedikasi pada keunggulan akademik, inovasi, dan pembentukan masa depan. Temukan jalur kesuksesanmu bersama kami.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a class="btn btn-secondary shadow-md" href="about.html">Pelajari Lebih Lanjut</a>
+                        <a class="btn btn-outline-primary" href="programs.html">Jelajahi Program Studi</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image-bg" style="background-image: url('assets/gedung.png');"></div>
+        </section>
+
+
+        <!-- Featured Programs -->
+        <section class="section-padding bg-lowest border-top">
+            <div class="container">
+                <div class="text-center mb-16">
+                    <h2 class="text-headline-md mb-4">Fakultas Unggulan</h2>
+                    <p class="text-body-md text-on-surface-variant mx-auto" style="max-width: 42rem; margin: 0 auto;">Temukan program studi yang dirancang untuk membekali Anda dengan pengetahuan dan keterampilan yang dibutuhkan untuk tantangan masa depan.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                    <!-- Card 1 -->
+                    <div class="card">
+                        <div class="card-top-bar"></div>
+
+                        <div class="card-body">
+                            <h3 class="text-headline-sm mb-3">Fakultas Ilmu Komputer</h3>
+                            <ul class="text-body-md text-on-surface-variant mb-6" style="list-style-type: disc; padding-left: 1.5rem; line-height: 1.8;">
+                                <li>S2 Sistem Komputer</li>
+                                <li>S1 Sistem Komputer</li>
+                                <li>S1 Teknik Informatika</li>
+                                <li>S1 Sistem Informasi</li>
+                                <li>S1 Pendidikan Teknologi Informasi</li>
+                                <li>D3 Manajemen Informatika</li>
+                                <li>D3 Komputerisasi Akuntansi</li>
+                            </ul>
+                            <a class="flex items-center gap-2 text-primary" href="programs.html" style="font-weight: 600; margin-top: auto;">
+                                Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.2rem;">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="card">
+                        <div class="card-top-bar"></div>
+
+                        <div class="card-body">
+                            <h3 class="text-headline-sm mb-3">Fakultas Hukum & Ilmu Sosial</h3>
+                            <ul class="text-body-md text-on-surface-variant mb-6" style="list-style-type: disc; padding-left: 1.5rem; line-height: 1.8;">
+                                <li>S1 Hukum</li>
+                                <li>S1 Kewirausahaan</li>
+                                <li>S1 Ilmu Sosial</li>
+                            </ul>
+                            <a class="flex items-center gap-2 text-primary" href="programs.html" style="font-weight: 600; margin-top: auto;">
+                                Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.2rem;">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top: 4rem;">
+                    <a href="programs.html" class="btn btn-outline-dark">Lihat Semua Fakultas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer section-padding" style="padding-bottom: 2rem;">
+        <div class="container grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+            <!-- Brand -->
+            <div class="md:col-span-1">
+                <h3 class="text-headline-sm text-secondary-fixed mb-4" style="font-size: 1.25rem;">Universitas Handayani Makassar</h3>
+                <p class="text-body-md text-surface-variant opacity-80 mb-6">
+                    Memberdayakan Pemimpin Masa Depan melalui akademik yang ketat dan penelitian inovatif.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">language</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">mail</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">share</span></a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="md:col-span-2 grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="footer-title">Akademik</h4>
+                    <ul class="footer-links">
+                        <li><a href="programs.html">Program Studi</a></li>
+                        <li><a href="admission.html">Pendaftaran</a></li>
+                        <li><a href="#">Kalender Akademik</a></li>
+                        <li><a href="#">Fakultas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="news.html">Berita & Acara</a></li>
+                        <li><a href="gallery.html">Galeri</a></li>
+                        <li><a href="#">Jaringan Alumni</a></li>
+                        <li><a href="#">Pusat Karir</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="md:col-span-1">
+                <h4 class="footer-title">Hubungi Kami</h4>
+                <address class="text-body-md text-surface-variant opacity-80" style="font-style: normal; line-height: 1.8;">
+                    Jl. Adyaksa Baru No.1,<br>
+                    Makassar, Sulawesi Selatan,<br>
+                    Indonesia 90231<br><br>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
+                        <a href="tel:+62411123456" style="display: block; margin-bottom: 0.5rem;">Telepon: +62 411 123 456</a>
+                        <a href="mailto:info@handayani.ac.id" style="display: block;">Email: info@handayani.ac.id</a>
+                    </div>
+                </address>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem;">
+            <div class="text-center text-body-md text-surface-variant opacity-60" style="font-size: 0.875rem;">
+                © 2026 Universitas Handayani Makassar. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

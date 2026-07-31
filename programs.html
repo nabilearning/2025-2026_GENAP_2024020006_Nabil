@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Studi - Universitas Handayani Makassar</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <style>
+        .page-hero-simple {
+            position: relative;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+        .page-hero-simple::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .faculty-section {
+            margin-bottom: 4rem;
+        }
+        .faculty-header {
+            border-bottom: 1px solid var(--outline-variant);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .program-card {
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+        .program-card:hover {
+            box-shadow: 0px 4px 20px rgba(0,51,102,0.08);
+        }
+        .program-img-wrapper {
+            height: 192px;
+            width: 100%;
+            background: var(--surface-container-high);
+            position: relative;
+        }
+        .program-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .program-card-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background-color: var(--secondary-fixed);
+        }
+        .program-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 1rem;
+        }
+        .program-desc {
+            flex-grow: 1;
+        }
+        .btn-link-outline {
+            align-self: flex-start;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-button);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            border: 1px solid var(--outline-variant);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        .btn-link-outline:hover {
+            background-color: var(--surface-container-low);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TopNavBar -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="flex items-center gap-4">
+                <a class="logo-text text-primary flex items-center gap-4" href="index.html" style="text-decoration: none;">
+                    <img src="assets/uhm.png" alt="Logo UHM" style="height: 48px; width: auto;">
+                    <span>Universitas Handayani Makassar</span>
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link" href="about.html">Tentang</a>
+                <a class="nav-link active" href="programs.html">Program Studi</a>
+                <a class="nav-link" href="news.html">Berita & Acara</a>
+                <a class="nav-link" href="gallery.html">Galeri</a>
+                <a class="nav-link" href="contact.html">Kontak</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="admission.html" class="btn btn-secondary btn-sm hidden.md">Pendaftaran</a>
+                <button class="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Panel -->
+        <nav class="mobile-nav-panel">
+            <a class="nav-link" href="index.html">Beranda</a>
+            <a class="nav-link" href="about.html">Tentang</a>
+            <a class="nav-link active" href="programs.html">Program Studi</a>
+            <a class="nav-link" href="news.html">Berita & Acara</a>
+            <a class="nav-link" href="gallery.html">Galeri</a>
+            <a class="nav-link" href="contact.html">Kontak</a>
+            <a class="nav-link text-secondary" href="admission.html">Pendaftaran</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero-simple">
+            <div class="container relative z-10" style="text-align: center;">
+                <h1 class="text-display-lg mb-6" style="max-width: 48rem; margin: 0 auto; color: #FFE066;">Program Studi Kami</h1>
+                <p class="text-body-lg text-primary-fixed opacity-90" style="max-width: 42rem; margin: 0 auto; text-align: center;">
+                    Temukan kurikulum ketat yang dirancang untuk menumbuhkan kepemimpinan, inovasi, dan keunggulan akademik di berbagai disiplin ilmu.
+                </p>
+            </div>
+        </section>
+
+        <!-- Programs Listing -->
+        <section class="section-padding bg-background">
+            <div class="container">
+                
+                <!-- Faculty of Information Technology -->
+                <div class="faculty-section">
+                    <div class="faculty-header">
+                        <h2 class="text-headline-md text-primary">Fakultas Ilmu Komputer</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S2 Sistem Komputer</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Program magister untuk mendalami riset, arsitektur, dan keamanan sistem komputer untuk kebutuhan industri tingkat lanjut.
+                                </p>
+                                <a class="btn-link-outline" href="program-s2-sk.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 2 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Sistem Komputer</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Menyelami fondasi teoritis komputasi, algoritma, dan desain hardware untuk memecahkan masalah komputasi terpadu.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-sk.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Teknik Informatika</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Berfokus pada pengembangan perangkat lunak, pemrograman cerdas, dan arsitektur sistem perangkat lunak canggih.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-ti.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 4 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Sistem Informasi</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Menjembatani manajemen bisnis dan teknologi informasi. Belajar merancang, mengimplementasikan, dan mengelola sistem.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-si.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 5 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Pendidikan Teknologi Informasi</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Mempersiapkan tenaga pendidik dan profesional di bidang teknologi pendidikan dengan metode pembelajaran modern.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-pti.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 6 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">D3 Manajemen Informatika</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Mencetak tenaga ahli madya yang kompeten dalam mengelola informasi dan infrastruktur TI pada dunia kerja.
+                                </p>
+                                <a class="btn-link-outline" href="program-d3-mi.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 7 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">D3 Komputerisasi Akuntansi</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Memadukan ilmu akuntansi dan teknologi informasi untuk menghasilkan sistem keuangan yang terkomputerisasi.
+                                </p>
+                                <a class="btn-link-outline" href="program-d3-ka.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Faculty of Law and Social Sciences -->
+                <div class="faculty-section" style="margin-bottom: 0;">
+                    <div class="faculty-header">
+                        <h2 class="text-headline-md text-primary">Fakultas Hukum & Ilmu Sosial</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Hukum</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Kembangkan kemampuan analisis hukum, penalaran logis, dan pemahaman mendalam tentang sistem hukum untuk menjadi praktisi hukum yang profesional dan berintegritas.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-hukum.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 2 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Kewirausahaan</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Pelajari cara membangun, mengelola, dan mengembangkan bisnis mandiri di era digital dengan pendekatan inovatif dan solutif.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-kewirausahaan.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Card 3 -->
+                        <article class="program-card">
+                            <div class="program-body">
+                                <h3 class="text-headline-sm text-primary">S1 Ilmu Sosial</h3>
+                                <p class="text-body-md text-on-surface-variant program-desc">
+                                    Pahami dinamika masyarakat kontemporer, interaksi sosial, dan kebijakan publik untuk membawa dampak positif bagi kemajuan lingkungan sosial.
+                                </p>
+                                <a class="btn-link-outline" href="program-s1-ilmusosial.html">
+                                    Lihat Detail <span class="material-symbols-outlined" style="font-size: 1.125rem;">arrow_forward</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer section-padding" style="padding-bottom: 2rem;">
+        <div class="container grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+            <!-- Brand -->
+            <div class="md:col-span-1">
+                <h3 class="text-headline-sm text-secondary-fixed mb-4" style="font-size: 1.25rem;">Universitas Handayani Makassar</h3>
+                <p class="text-body-md text-surface-variant opacity-80 mb-6">
+                    Memberdayakan Pemimpin Masa Depan melalui akademik yang ketat dan penelitian inovatif.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">language</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">mail</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">share</span></a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="md:col-span-2 grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="footer-title">Akademik</h4>
+                    <ul class="footer-links">
+                        <li><a href="programs.html">Program Studi</a></li>
+                        <li><a href="admission.html">Pendaftaran</a></li>
+                        <li><a href="#">Kalender Akademik</a></li>
+                        <li><a href="#">Fakultas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="news.html">Berita & Acara</a></li>
+                        <li><a href="gallery.html">Galeri</a></li>
+                        <li><a href="#">Jaringan Alumni</a></li>
+                        <li><a href="#">Pusat Karir</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="md:col-span-1">
+                <h4 class="footer-title">Hubungi Kami</h4>
+                <address class="text-body-md text-surface-variant opacity-80" style="font-style: normal; line-height: 1.8;">
+                    Jl. Adyaksa Baru No.1,<br>
+                    Makassar, Sulawesi Selatan,<br>
+                    Indonesia 90231<br><br>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
+                        <a href="tel:+62411123456" style="display: block; margin-bottom: 0.5rem;">Telepon: +62 411 123 456</a>
+                        <a href="mailto:info@handayani.ac.id" style="display: block;">Email: info@handayani.ac.id</a>
+                    </div>
+                </address>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem;">
+            <div class="text-center text-body-md text-surface-variant opacity-60" style="font-size: 0.875rem;">
+                © 2026 Universitas Handayani Makassar. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

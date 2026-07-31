@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berita & Acara - Universitas Handayani Makassar</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <style>
+        .page-hero-simple {
+            position: relative;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+        .page-hero-simple::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+        }
+
+        .news-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 1024px) {
+            .news-layout {
+                grid-template-columns: 8fr 4fr;
+            }
+        }
+
+        /* Featured News */
+        .news-card-featured {
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card-featured:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 24px rgba(0, 51, 102, 0.12);
+        }
+        .news-card-featured-bar {
+            height: 4px;
+            background-color: var(--secondary);
+            width: 100%;
+        }
+        .news-card-featured img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .news-card-featured-body {
+            padding: 1.5rem;
+        }
+
+        /* Standard News List */
+        .news-list-item {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 4px;
+            padding: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        .news-list-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 24px rgba(0, 51, 102, 0.12);
+        }
+        @media (min-width: 768px) {
+            .news-list-item {
+                flex-direction: row;
+            }
+        }
+        .news-list-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        @media (min-width: 768px) {
+            .news-list-img {
+                width: 200px;
+                height: auto;
+            }
+        }
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 14px;
+            color: var(--outline);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .widget-title {
+            border-bottom: 1px solid var(--outline-variant);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .event-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem;
+            border: 1px solid var(--outline-variant);
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+        .event-item:hover {
+            border-color: var(--primary);
+        }
+        .event-date-box {
+            background: var(--primary);
+            color: var(--on-primary);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        .event-date-box.alt {
+            background: var(--surface-variant);
+            color: var(--on-surface-variant);
+        }
+
+        .newsletter-widget {
+            background: var(--primary);
+            color: var(--on-primary);
+            position: relative;
+            overflow: hidden;
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+        .newsletter-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 2px;
+            margin-bottom: 0.75rem;
+            font-family: var(--font-body);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TopNavBar -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="flex items-center gap-4">
+                <a class="logo-text text-primary flex items-center gap-4" href="index.html" style="text-decoration: none;">
+                    <img src="assets/uhm.png" alt="Logo UHM" style="height: 48px; width: auto;">
+                    <span>Universitas Handayani Makassar</span>
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link" href="about.html">Tentang</a>
+                <a class="nav-link" href="programs.html">Program Studi</a>
+                <a class="nav-link active" href="news.html">Berita & Acara</a>
+                <a class="nav-link" href="gallery.html">Galeri</a>
+                <a class="nav-link" href="contact.html">Kontak</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="admission.html" class="btn btn-secondary btn-sm hidden.md">Pendaftaran</a>
+                <button class="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Panel -->
+        <nav class="mobile-nav-panel">
+            <a class="nav-link" href="index.html">Beranda</a>
+            <a class="nav-link" href="about.html">Tentang</a>
+            <a class="nav-link" href="programs.html">Program Studi</a>
+            <a class="nav-link active" href="news.html">Berita & Acara</a>
+            <a class="nav-link" href="gallery.html">Galeri</a>
+            <a class="nav-link" href="contact.html">Kontak</a>
+            <a class="nav-link text-secondary" href="admission.html">Pendaftaran</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="page-hero-simple" style="display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div class="container relative z-10" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;">
+                <h1 class="text-display-lg mb-4" style="color: #FFE082 !important; margin-left: auto; margin-right: auto; text-align: center;">Berita & Acara</h1>
+                <p class="text-body-lg opacity-90" style="max-width: 42rem; margin-left: auto; margin-right: auto; text-align: center;">
+                    Tetap update dengan kejadian terbaru, pencapaian akademik, dan acara institusional mendatang di Universitas Handayani Makassar.
+                </p>
+            </div>
+        </section>
+
+        <!-- Main Content Area -->
+        <section class="section-padding bg-background">
+            <div class="container news-layout">
+                
+                <!-- Left Column: News -->
+                <div>
+                    <h2 class="text-headline-md text-primary mb-6 border-bottom" style="padding-bottom: 1rem; border-bottom: 1px solid var(--outline-variant);">Berita Terbaru</h2>
+                    
+                    <!-- Featured News Article -->
+                    <article class="news-card-featured mb-8">
+                        <div class="news-card-featured-bar"></div>
+                        <img src="https://handayani.ac.id/wp-content/uploads/2026/07/Screenshot-2026-07-01-151217.png" alt="PKM Nasional ADPERTISI">
+                        <div class="news-card-featured-body">
+                            <div class="news-meta">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1rem;">calendar_today</span> 1 Jul 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1rem;">folder</span> Berita</span>
+                            </div>
+                            <h3 class="text-headline-sm text-primary mb-3">Dosen Universitas Handayani Makassar Berkontribusi dalam PKM Nasional ADPERTISI</h3>
+                            <p class="text-body-md text-on-surface-variant mb-6">
+                                Dosen Universitas Handayani Makassar kembali menunjukkan komitmennya dalam mengimplementasikan Tri Dharma Perguruan Tinggi melalui partisipasi pada Pengabdian kepada Masyarakat (PKM) Nasional ADPERTISI.
+                            </p>
+                            <a class="text-primary font-button flex items-center gap-2" href="detail.html" style="font-weight: 600;">
+                                Baca Artikel Lengkap 
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Standard News List -->
+                    <div>
+                        <!-- Article 1 -->
+                        <article class="news-list-item">
+                            <img class="news-list-img" src="https://handayani.ac.id/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-22-at-15.52.13-1.jpeg" alt="Kerja Sama KBRI">
+                            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                                <div class="news-meta">
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1rem;">calendar_today</span> 22 Mei 2026</span>
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1rem;">folder</span> Berita</span>
+                                </div>
+                                <h4 class="text-headline-sm text-primary mb-2" style="font-size: 1.25rem;">Universitas Handayani Makassar Jalin Kerja Sama dengan KBRI Timor Leste</h4>
+                                <p class="text-body-md text-on-surface-variant line-clamp-3 mb-4">
+                                    Universitas Handayani Makassar (UHM) terus berkomitmen meningkatkan mutu institusi menuju kancah internasional melalui penandatanganan Nota Kesepahaman.
+                                </p>
+                                <a class="text-primary font-button text-sm" href="detail-2.html" style="font-weight: 600;">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+
+                        <!-- Article 2 -->
+                        <article class="news-list-item">
+                            <img class="news-list-img" src="https://handayani.ac.id/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-22-at-15.31.25.jpeg" alt="Sertijab BAAK">
+                            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                                <div class="news-meta">
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1rem;">calendar_today</span> 22 Mei 2026</span>
+                                    <span class="flex items-center gap-1"><span class="material-symbols-outlined" style="font-size: 1rem;">folder</span> Berita</span>
+                                </div>
+                                <h4 class="text-headline-sm text-primary mb-2" style="font-size: 1.25rem;">Tingkatkan Mutu Pelayanan, Universitas Handayani Makassar Gelar Sertijab Kepala BAAK</h4>
+                                <p class="text-body-md text-on-surface-variant line-clamp-3 mb-4">
+                                    Universitas Handayani Makassar (UHM) kembali melakukan penyegaran struktural di lingkungan manajemen demi meningkatkan mutu dan efisiensi pelayanan administrasi akademik.
+                                </p>
+                                <a class="text-primary font-button text-sm" href="detail-3.html" style="font-weight: 600;">Baca Selengkapnya</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="text-center mt-8">
+                        <button class="btn btn-outline-dark">Muat Lebih Banyak Artikel</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sidebar -->
+                <aside>
+                    <!-- Events Widget -->
+                    <div class="widget" style="background-color: var(--surface-container-low);">
+                        <h3 class="text-headline-sm text-primary widget-title">
+                            <span class="material-symbols-outlined">event</span> Acara Mendatang
+                        </h3>
+                        <div class="text-center" style="padding: 2rem 0; color: var(--on-surface-variant);">
+                            <span class="material-symbols-outlined" style="font-size: 3rem; color: var(--outline); margin-bottom: 0.5rem;">event_available</span>
+                            <h4 class="text-headline-sm" style="font-size: 1.25rem;">Segera Hadir</h4>
+                            <p class="text-body-sm" style="opacity: 0.8;">Jadwal acara mendatang akan segera diumumkan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="newsletter-widget">
+                        <div style="position: absolute; inset: 0; background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 24px 24px; opacity: 0.5;"></div>
+                        <div style="position: relative; z-index: 10;">
+                            <h3 class="text-headline-sm mb-2" style="font-size: 1.25rem;">Tetap Terinformasi</h3>
+                            <p class="text-body-md opacity-90 mb-4" style="font-size: 14px;">Berlangganan buletin akademik bulanan kami.</p>
+                            <form class="simulated-form">
+                                <input type="email" class="newsletter-input" placeholder="Alamat Email" required>
+                                <button type="submit" class="btn btn-secondary" style="width: 100%; padding: 8px;">Berlangganan</button>
+                            </form>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer section-padding" style="padding-bottom: 2rem;">
+        <div class="container grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+            <!-- Brand -->
+            <div class="md:col-span-1">
+                <h3 class="text-headline-sm text-secondary-fixed mb-4" style="font-size: 1.25rem;">Universitas Handayani Makassar</h3>
+                <p class="text-body-md text-surface-variant opacity-80 mb-6">
+                    Memberdayakan Pemimpin Masa Depan melalui akademik yang ketat dan penelitian inovatif.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">language</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">mail</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">share</span></a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="md:col-span-2 grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="footer-title">Akademik</h4>
+                    <ul class="footer-links">
+                        <li><a href="programs.html">Program Studi</a></li>
+                        <li><a href="admission.html">Pendaftaran</a></li>
+                        <li><a href="#">Kalender Akademik</a></li>
+                        <li><a href="#">Fakultas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="news.html">Berita & Acara</a></li>
+                        <li><a href="gallery.html">Galeri</a></li>
+                        <li><a href="#">Jaringan Alumni</a></li>
+                        <li><a href="#">Pusat Karir</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="md:col-span-1">
+                <h4 class="footer-title">Hubungi Kami</h4>
+                <address class="text-body-md text-surface-variant opacity-80" style="font-style: normal; line-height: 1.8;">
+                    Jl. Adyaksa Baru No.1,<br>
+                    Makassar, Sulawesi Selatan,<br>
+                    Indonesia 90231<br><br>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
+                        <a href="tel:+62411123456" style="display: block; margin-bottom: 0.5rem;">Telepon: +62 411 123 456</a>
+                        <a href="mailto:info@handayani.ac.id" style="display: block;">Email: info@handayani.ac.id</a>
+                    </div>
+                </address>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem;">
+            <div class="text-center text-body-md text-surface-variant opacity-60" style="font-size: 0.875rem;">
+                © 2026 Universitas Handayani Makassar. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

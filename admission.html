@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran - Universitas Handayani Makassar</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <style>
+        .admission-hero {
+            position: relative;
+            background-color: var(--primary);
+            color: var(--on-primary);
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+        .admission-hero-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+            pointer-events: none;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .admission-hero-content {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        @media (min-width: 1024px) {
+            .admission-hero-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .academic-year-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.25rem 1rem;
+            background-color: var(--primary-container);
+            color: var(--on-primary-container);
+            border-radius: 9999px;
+            font-family: var(--font-label);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(213, 227, 255, 0.2);
+        }
+        .hero-img-wrapper {
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .hero-img-wrapper {
+                display: block;
+                position: relative;
+                border-radius: 1rem;
+                overflow: hidden;
+                box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+                aspect-ratio: 4/3;
+            }
+            .hero-img-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .admission-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+        @media (min-width: 1024px) {
+            .admission-layout {
+                grid-template-columns: 8fr 4fr;
+            }
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 51, 102, 0.04);
+        }
+        @media (min-width: 768px) {
+            .form-card { padding: 2.5rem; }
+        }
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-label {
+            font-family: var(--font-label);
+            font-weight: 500;
+            color: var(--on-surface);
+        }
+        .form-control {
+            background: var(--surface-container-lowest);
+            border: 1px solid var(--outline-variant);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-body);
+            color: var(--on-surface);
+            transition: all 0.2s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 30, 64, 0.1);
+        }
+        .form-divider {
+            border: 0;
+            border-top: 1px solid var(--outline-variant);
+            margin: 2rem 0;
+        }
+
+        /* Sidebar Widgets */
+        .widget {
+            border: 1px solid var(--outline-variant);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .dates-widget {
+            background: var(--surface-container-low);
+            position: relative;
+            overflow: hidden;
+        }
+        .dates-widget::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 8rem; height: 8rem;
+            background: rgba(112, 93, 0, 0.1); /* secondary */
+            border-bottom-left-radius: 100%;
+            pointer-events: none;
+        }
+        .date-list {
+            list-style: none;
+            padding: 0; margin: 0;
+            position: relative; z-index: 10;
+        }
+        .date-item {
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(195, 198, 209, 0.5); /* outline-variant */
+            display: flex;
+            flex-direction: column;
+        }
+        .date-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .date-label {
+            font-family: var(--font-label);
+            font-size: 14px;
+            color: var(--on-surface-variant);
+            margin-bottom: 0.25rem;
+        }
+        .date-value {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--on-surface);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .badge-urgent {
+            background: var(--error-container);
+            color: var(--on-error-container);
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .procedure-widget {
+            background: var(--surface-container-lowest);
+            box-shadow: 0 4px 20px rgba(0,51,102,0.04);
+        }
+        .procedure-list {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .procedure-list::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 1.25rem;
+            width: 2px;
+            background: linear-gradient(to bottom, rgba(0, 30, 64, 0.2), transparent);
+            transform: translateX(-50%);
+        }
+        .procedure-item {
+            display: flex;
+            gap: 1rem;
+            position: relative;
+            z-index: 10;
+        }
+        .procedure-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--surface-container-high);
+            color: var(--primary);
+            border: 4px solid var(--surface-container-lowest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-headline);
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .procedure-item.active .procedure-number {
+            background: var(--primary);
+            color: var(--on-primary);
+        }
+
+        .support-widget {
+            background: var(--primary);
+            color: var(--on-primary);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-surface">
+
+    <!-- TopNavBar -->
+    <header class="site-header">
+        <div class="container header-container">
+            <div class="flex items-center gap-4">
+                <a class="logo-text text-primary flex items-center gap-4" href="index.html" style="text-decoration: none;">
+                    <img src="assets/uhm.png" alt="Logo UHM" style="height: 48px; width: auto;">
+                    <span>Universitas Handayani Makassar</span>
+                </a>
+            </div>
+            
+            <nav class="desktop-nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link" href="about.html">Tentang</a>
+                <a class="nav-link" href="programs.html">Program Studi</a>
+                <a class="nav-link" href="news.html">Berita & Acara</a>
+                <a class="nav-link" href="gallery.html">Galeri</a>
+                <a class="nav-link" href="contact.html">Kontak</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="admission.html" class="btn btn-secondary btn-sm hidden.md">Pendaftaran</a>
+                <button class="mobile-menu-btn">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Panel -->
+        <nav class="mobile-nav-panel">
+            <a class="nav-link" href="index.html">Beranda</a>
+            <a class="nav-link" href="about.html">Tentang</a>
+            <a class="nav-link" href="programs.html">Program Studi</a>
+            <a class="nav-link" href="news.html">Berita & Acara</a>
+            <a class="nav-link" href="gallery.html">Galeri</a>
+            <a class="nav-link" href="contact.html">Kontak</a>
+            <a class="nav-link text-secondary" href="admission.html">Pendaftaran</a>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="admission-hero">
+            <div class="admission-hero-bg"></div>
+            <div class="container admission-hero-content">
+                <div>
+                    <div class="academic-year-badge">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">school</span> Tahun Ajaran 2026/2027
+                    </div>
+                    <h1 class="text-display-lg mb-6">Bergabunglah dengan Komunitas Akademik Kami</h1>
+                    <p class="text-body-lg text-primary-fixed mb-8 opacity-90" style="max-width: 36rem;">
+                        Mulailah perjalanan penemuan intelektual dan keunggulan profesional. Program ketat kami dirancang untuk membentuk pemimpin masa depan.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#apply" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 2rem;">
+                            Daftar Sekarang <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                        <a href="#procedure" class="btn" style="border: 1px solid rgba(255,255,255,0.3); color: var(--on-primary); padding: 0.75rem 2rem; background: transparent;">
+                            Lihat Prosedur
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-img-wrapper">
+                    <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,30,64,0.8), transparent); z-index: 1;"></div>
+                    <img src="assets/gedung.png" alt="Kampus UHM">
+                </div>
+            </div>
+        </section>
+
+        <section class="container admission-layout">
+            
+            <!-- Left Column: Form -->
+            <div id="apply">
+                <div class="form-card">
+                    <div style="border-bottom: 1px solid var(--outline-variant); padding-bottom: 1.5rem; margin-bottom: 2rem;">
+                        <h2 class="text-headline-md text-primary mb-2">Formulir Pendaftaran Mahasiswa</h2>
+                        <p class="text-body-md text-on-surface-variant">Harap isi semua bidang wajib dengan akurat. Informasi ini akan digunakan untuk catatan resmi universitas Anda.</p>
+                    </div>
+
+                    <form class="simulated-form">
+                        <!-- Personal Info -->
+                        <div>
+                            <h3 class="text-headline-sm form-section-title text-on-surface">
+                                <span class="material-symbols-outlined text-primary">person</span> Informasi Pribadi
+                            </h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="firstName">Nama Depan *</label>
+                                    <input type="text" id="firstName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="lastName">Nama Belakang *</label>
+                                    <input type="text" id="lastName" class="form-control" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label" for="email">Alamat Email *</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="phone">Nomor Telepon *</label>
+                                    <input type="tel" id="phone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="dob">Tanggal Lahir *</label>
+                                    <input type="date" id="dob" class="form-control" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="form-divider">
+
+                        <!-- Academic History -->
+                        <div>
+                            <h3 class="text-headline-sm form-section-title text-on-surface">
+                                <span class="material-symbols-outlined text-primary">history_edu</span> Riwayat Pendidikan
+                            </h3>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label class="form-label" for="prevSchool">Nama Institusi Sebelumnya *</label>
+                                    <input type="text" id="prevSchool" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="gradYear">Tahun Lulus *</label>
+                                    <input type="number" id="gradYear" class="form-control" min="2000" max="2030" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="nem">Rata-rata Nilai (NEM/IPK)</label>
+                                    <input type="text" id="nem" class="form-control" placeholder="Contoh: 8.5 atau 3.8">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="form-divider">
+
+                        <!-- Program Selection -->
+                        <div>
+                            <h3 class="text-headline-sm form-section-title text-on-surface">
+                                <span class="material-symbols-outlined text-primary">menu_book</span> Pilihan Program
+                            </h3>
+                            <div class="form-row">
+                                <div class="form-group full-width">
+                                    <label class="form-label" for="program">Program Gelar yang Dituju *</label>
+                                    <select id="program" class="form-control" required style="appearance: none;">
+                                        <option value="" disabled selected>Pilih program...</option>
+                                        <option value="ti">S1 Teknik Informatika</option>
+                                        <option value="si">S1 Sistem Informasi</option>
+                                        <option value="sk">S1 Sistem Komputer</option>
+                                        <option value="mj">S1 Manajemen</option>
+                                        <option value="ak">S1 Akuntansi</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label" for="statement">Pernyataan Pribadi (Opsional)</label>
+                                    <textarea id="statement" class="form-control" rows="4" placeholder="Jelaskan secara singkat tujuan akademik Anda..." style="resize: none;"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 1.5rem; border-top: 1px solid var(--outline-variant); display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem;">
+                            <button type="button" class="btn btn-outline-dark" style="padding: 0.75rem 1.5rem;">Simpan Draf</button>
+                            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem; display: flex; align-items: center; gap: 0.5rem;">
+                                Kirim Pendaftaran <span class="material-symbols-outlined">send</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Support Widget -->
+                <div class="widget support-widget" style="margin-top: 2rem;">
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <p class="text-body-lg text-primary-fixed mb-2" style="font-weight: 600; font-size: 1.125rem;">Kantor penerimaan kami tersedia untuk membimbing Anda melalui proses.</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+                            <a href="mailto:admissions@handayani.ac.id" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-button); font-weight: 600; font-size: 1.1rem; color: var(--on-primary);">
+                                <span class="material-symbols-outlined">mail</span> admissions@handayani.ac.id
+                            </a>
+                            <a href="tel:+62411123456" style="display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-button); font-weight: 600; font-size: 1.1rem; color: var(--on-primary);">
+                                <span class="material-symbols-outlined">call</span> +62 411 123456
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <div id="procedure">
+                
+                <!-- Dates Widget -->
+                <div class="widget dates-widget">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; position: relative; z-index: 10;">
+                        <span class="material-symbols-outlined text-secondary" style="font-size: 2rem;">event_upcoming</span>
+                        <h3 class="text-headline-sm text-primary">Jadwal Pendaftaran Mahasiswa Baru (PMB) 2026/2027</h3>
+                    </div>
+                    <ul class="date-list">
+                        <li class="date-item">
+                            <span class="date-label">Gelombang I</span>
+                            <span class="date-value" style="text-align: right;">
+                                1 Januari – 30 Juli 2026
+                                <span class="badge-urgent" style="display: block; margin-top: 0.25rem; font-size: 0.7rem; background: var(--secondary); color: var(--on-secondary); padding: 0.25rem 0.5rem; border-radius: 4px;">Potongan SPP Rp1.000.000</span>
+                            </span>
+                        </li>
+                        <li class="date-item">
+                            <span class="date-label">Gelombang II</span>
+                            <span class="date-value" style="text-align: right;">1 Agustus – 31 Oktober 2026</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Procedure Widget -->
+                <div class="widget procedure-widget">
+                    <h3 class="text-headline-sm text-primary mb-6" style="border-bottom: 1px solid var(--outline-variant); padding-bottom: 1rem;">Alur Pendaftaran</h3>
+                    <div class="procedure-list">
+                        
+                        <div class="procedure-item active">
+                            <div class="procedure-number">1</div>
+                            <div style="padding-top: 0.25rem;">
+                                <h4 class="text-body-lg" style="font-weight: 700; color: var(--on-surface);">Pendaftaran Online</h4>
+                                <p class="text-label-md text-on-surface-variant" style="line-height: 1.5;">Kunjungi situs resmi PMB Handayani atau daftar melalui <a href="https://pmb.handayani.ac.id" target="_blank" style="color: var(--primary);">pmb.handayani.ac.id</a>.</p>
+                            </div>
+                        </div>
+
+                        <div class="procedure-item">
+                            <div class="procedure-number">2</div>
+                            <div style="padding-top: 0.25rem;">
+                                <h4 class="text-body-lg" style="font-weight: 700; color: var(--on-surface);">Isi Formulir & Pilih Prodi</h4>
+                                <p class="text-label-md text-on-surface-variant" style="line-height: 1.5;">Mengisi formulir data diri dan memilih program studi yang diinginkan.</p>
+                            </div>
+                        </div>
+
+                        <div class="procedure-item">
+                            <div class="procedure-number">3</div>
+                            <div style="padding-top: 0.25rem;">
+                                <h4 class="text-body-lg" style="font-weight: 700; color: var(--on-surface);">Pembayaran Biaya</h4>
+                                <p class="text-label-md text-on-surface-variant" style="line-height: 1.5;">Membayar biaya pendaftaran melalui saluran resmi kampus.</p>
+                            </div>
+                        </div>
+
+                        <div class="procedure-item">
+                            <div class="procedure-number">4</div>
+                            <div style="padding-top: 0.25rem;">
+                                <h4 class="text-body-lg" style="font-weight: 700; color: var(--on-surface);">Konfirmasi & Bantuan Admin</h4>
+                                <p class="text-label-md text-on-surface-variant" style="line-height: 1.5;">Menghubungi admin resmi PMB jika membutuhkan bantuan verifikasi atau panduan lebih lanjut.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <h3 class="text-headline-sm text-primary mb-4" style="border-bottom: 1px solid var(--outline-variant); padding-bottom: 1rem; margin-top: 2rem;">Syarat Berkas</h3>
+                    <ul class="text-body-md text-on-surface-variant mb-6" style="list-style-type: disc; padding-left: 1.5rem; line-height: 1.8;">
+                        <li>Menyiapkan salinan Ijazah atau Surat Keterangan Lulus (SKL).</li>
+                        <li>Melampirkan fotokopi KTP atau Kartu Keluarga (KK).</li>
+                        <li>Menyerahkan pas foto terbaru ukuran 3x4.</li>
+                    </ul>
+
+                    <h3 class="text-headline-sm text-primary mb-4" style="border-bottom: 1px solid var(--outline-variant); padding-bottom: 1rem; margin-top: 2rem;">Alamat Kampus Offline</h3>
+                    <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+                        <span class="material-symbols-outlined text-secondary" style="font-size: 1.5rem;">location_on</span>
+                        <p class="text-body-md text-on-surface-variant" style="line-height: 1.6;">Datang langsung ke Jalan Adhyaksa Baru Nomor 1, Panakkukang, Makassar.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer section-padding" style="padding-bottom: 2rem;">
+        <div class="container grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+            <!-- Brand -->
+            <div class="md:col-span-1">
+                <h3 class="text-headline-sm text-secondary-fixed mb-4" style="font-size: 1.25rem;">Universitas Handayani Makassar</h3>
+                <p class="text-body-md text-surface-variant opacity-80 mb-6">
+                    Memberdayakan Pemimpin Masa Depan melalui akademik yang ketat dan penelitian inovatif.
+                </p>
+                <div class="flex gap-4">
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">language</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">mail</span></a>
+                    <a class="text-surface-variant" href="#"><span class="material-symbols-outlined">share</span></a>
+                </div>
+            </div>
+
+            <!-- Links -->
+            <div class="md:col-span-2 grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="footer-title">Akademik</h4>
+                    <ul class="footer-links">
+                        <li><a href="programs.html">Program Studi</a></li>
+                        <li><a href="admission.html">Pendaftaran</a></li>
+                        <li><a href="#">Kalender Akademik</a></li>
+                        <li><a href="#">Fakultas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Informasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="news.html">Berita & Acara</a></li>
+                        <li><a href="gallery.html">Galeri</a></li>
+                        <li><a href="#">Jaringan Alumni</a></li>
+                        <li><a href="#">Pusat Karir</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="md:col-span-1">
+                <h4 class="footer-title">Hubungi Kami</h4>
+                <address class="text-body-md text-surface-variant opacity-80" style="font-style: normal; line-height: 1.8;">
+                    Jl. Adyaksa Baru No.1,<br>
+                    Makassar, Sulawesi Selatan,<br>
+                    Indonesia 90231<br><br>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem;">
+                        <a href="tel:+62411123456" style="display: block; margin-bottom: 0.5rem;">Telepon: +62 411 123 456</a>
+                        <a href="mailto:info@handayani.ac.id" style="display: block;">Email: info@handayani.ac.id</a>
+                    </div>
+                </address>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1.5rem;">
+            <div class="text-center text-body-md text-surface-variant opacity-60" style="font-size: 0.875rem;">
+                © 2026 Universitas Handayani Makassar. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
